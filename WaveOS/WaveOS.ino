@@ -1103,7 +1103,7 @@ struct WhatsNewApp : App {
       text(48, 46, "15 SETTINGS, WHITE LIGHT,", T.white, 1, false);
       text(48, 56, "ELECTRONS, DETECTOR", T.white, 1, false);
       drawIcon(10, 74, IC_NFC, 2, T.yel);
-      text(48, 76, "NEW NFC SLOT: PN532 ON THE", T.white, 1, false);
+      text(48, 76, "NEW NFC SLOT: A PN532 ON", T.white, 1, false);
       text(48, 86, "ANY GPIO (I2C): READ, DUMP,", T.white, 1, false);
       text(48, 96, "WRITE LINKS TO NTAG TAGS", T.white, 1, false);
     } else if (page == 1) {
