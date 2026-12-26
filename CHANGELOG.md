@@ -4,6 +4,13 @@ WAVE OS uses [semantic versioning](https://semver.org) from 2.0.0 on: MAJOR.MINO
 A new major version adds a whole new part of the device (or changes how it is used); minor versions add
 apps and features; patch versions fix bugs.
 
+## 2.2.1 — fixes
+
+- GEMS: a saved game is checked cell by cell when it loads; an old or broken save used to show a board of
+  only one colour, now it starts a fresh game.
+- What's new screen: clearer wording on the NFC line.
+- Release files for M5Burner (full image, flash at 0x0) and Launcher (app only).
+
 ## 2.2.0 — slits and NFC
 
 ### New: SLITS (LAB)
