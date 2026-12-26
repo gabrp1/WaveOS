@@ -19,7 +19,11 @@ struct GemsApp : App {
   void restart() override { reset(); }
   const char* saveKey() override { return "gems"; }
   void persist(Persist& p) override { p.io(g); p.io(score); p.io(moves); p.io(over); }
-  void enter() override { best = loadScore("gems"); if (over || moves <= 0 || g[0][0] < 0 || g[0][0] >= KINDS) reset(); memset(fall, 0, sizeof(fall)); st = G_IDLE; }
+  bool boardOk() {  // a saved board must be all real gems with no three in a row (an old or broken save is not)
+    for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) if (g[y][x] < 0 || g[y][x] >= KINDS) return false;
+    return !findMatches();
+  }
+  void enter() override { best = loadScore("gems"); if (over || moves <= 0 || moves > 30 || !boardOk()) reset(); else { memset(fall, 0, sizeof(fall)); st = G_IDLE; } }
   void reset() {
     for (int y = 0; y < H; y++)
       for (int x = 0; x < W; x++) {
