@@ -15,7 +15,7 @@ jobs:
           arduino-cli core update-index
           arduino-cli core install esp32:esp32
       - name: Install library
-        run: arduino-cli lib install M5Cardputer  ESP8266Audio LovyanGFX
+        run: arduino-cli lib install M5Cardputer  ESP8266Audio
       - name: Compile
         run: arduino-cli compile --fqbn esp32:esp32:m5stack_cardputer:FlashSize=8M,PartitionScheme=default_8MB,USBMode=hwcdc,CDCOnBoot=cdc,DebugLevel=error --output-dir build WaveOS
       - uses: actions/upload-artifact@v4
