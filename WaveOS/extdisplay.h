@@ -1,13 +1,13 @@
 #pragma once
-#include <M5Cardputer.h>
+#include <LovyanGFX.hpp>
 
 class ExtDisplay : public lgfx::LGFX_Device {
-  lgfx::Panel_ILI9341 _panel;
-  lgfx::Bus_SPI _bus;
-  lgfx::Light_PWM _light;
+  lgfx::Panel_ILI9341 panelInst;
+  lgfx::Bus_SPI busInst;
+  lgfx::Light_PWM lightInst;
 public:
   ExtDisplay() {
-    auto bcfg = _bus.config();
+    auto bcfg = busInst.config();
     bcfg.spi_host = SPI2_HOST;
     bcfg.spi_mode = 0;
     bcfg.freq_write = 27000000;
@@ -19,10 +19,10 @@ public:
     bcfg.pin_mosi = 14;
     bcfg.pin_miso = 39;
     bcfg.pin_dc = 6;
-    _bus.config(bcfg);
-    _panel.setBus(&_bus);
+    busInst.config(bcfg);
+    panelInst.setBus(&busInst);
 
-    auto pcfg = _panel.config();
+    auto pcfg = panelInst.config();
     pcfg.pin_cs = 5;
     pcfg.pin_rst = 3;
     pcfg.pin_busy = -1;
@@ -32,33 +32,29 @@ public:
     pcfg.invert = false;
     pcfg.rgb_order = false;
     pcfg.bus_shared = true;
-    _panel.config(pcfg);
+    panelInst.config(pcfg);
 
-    auto lcfg = _light.config();
+    auto lcfg = lightInst.config();
     lcfg.pin_bl = 13;
     lcfg.invert = false;
     lcfg.freq = 44100;
     lcfg.pwm_channel = 7;
-    _light.config(lcfg);
-    _panel.setLight(&_light);
-    setPanel(&_panel);
-  }  lgfx::Panel_ILI9341 _panel;
-  lgfx::Bus_SPI _bus;
-  lgfx::Light_PWM _light;
+    lightInst.config(lcfg);
+    panelInst.setLight(&lightInst);
+
+    setPanel(&panelInst);
+  }
 };
 
-static ExtDisplay extDisp;
-static bool extReady = false;
+inline ExtDisplay extDisp;
 
-static void extInit() {
+inline void extInit() {
   extDisp.init();
   extDisp.setRotation(1);
   extDisp.setBrightness(255);
   extDisp.fillScreen(TFT_BLACK);
-  extReady = true;
 }
 
-static void extPush(M5Canvas &src) {
-  if (!extReady) return;
-  src.pushRotateZoom(&extDisp, 160, 120, 0, 1.333f, 1.777f);
+inline void extPush(lgfx::LGFX_Sprite &sprite) {
+  sprite.pushRotateZoom(&extDisp, 160, 120, 0, 1, 1);
 }
