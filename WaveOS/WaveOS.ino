@@ -4,6 +4,7 @@
 //  DAP + synth/looper + IR remote + tools + notes + games
 // =====================================================================
 #include "common.h"
+#include "extdisplay.h"
 #include "boot_img.h"
 #include "audio.h"
 #include <SPI.h>
