@@ -2,7 +2,7 @@
 #include <M5GFX.h>
 
 class ExtDisplay : public lgfx::LGFX_Device {
-  lgfx::Panel_ILI9341 panelInst;
+  lgfx::Panel_ILI9342 panelInst;
   lgfx::Bus_SPI busInst;
   lgfx::Light_PWM lightInst;
 public:
