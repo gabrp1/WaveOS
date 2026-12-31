@@ -996,7 +996,7 @@ static uint32_t perfN = 0, perfMax = 0; static uint64_t perfDraw = 0, perfPush =
 static uint32_t rowHash[135];
 static bool frameValid = false;
 void invalidateFrame() { frameValid = false; }
-static void pushFrame() {
+static void pushFrame() {extPush(cv);
   auto& D = M5Cardputer.Display;
   const uint32_t* p = (const uint32_t*)cv.getBuffer();
   if (!p) { cv.pushSprite(0, 0); return; }
