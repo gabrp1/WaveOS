@@ -837,7 +837,7 @@ void setup() {
   for (App* a : {appSnake, app2048, appBlocks, appBreakout, appFlappy, appTyping, appRhythm, appStarfall, appMines, appDuel, appEcho, appRunner,
                  appMaze, appFour, appTanks, appRocks, appHopper, appPong, appJumper, appSkyAce, appNitro})
     a->parent = appGames;
-
+extInit();
   libScanStart();  // music library scan runs in the background during the boot animation
   bootAnim();
   if (!sdOK) toast("NO SD CARD", 2500);
