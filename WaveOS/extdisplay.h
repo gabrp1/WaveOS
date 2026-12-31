@@ -42,7 +42,9 @@ public:
     _light.config(lcfg);
     _panel.setLight(&_light);
     setPanel(&_panel);
-  }
+  }  lgfx::Panel_ILI9341 _panel;
+  lgfx::Bus_SPI _bus;
+  lgfx::Light_PWM _light;
 };
 
 static ExtDisplay extDisp;
