@@ -11,9 +11,9 @@ public:
     auto bcfg = busInst.config();
     bcfg.spi_host = SPI3_HOST;
     bcfg.spi_mode = 0;
-    bcfg.freq_write = 20000000;
+    bcfg.freq_write = 40000000;
     bcfg.freq_read = 16000000;
-    bcfg.spi_3wire = true;
+    bcfg.spi_3wire = false;
     bcfg.use_lock = true;
     bcfg.dma_channel = SPI_DMA_CH_AUTO;
     bcfg.pin_sclk = 40;
@@ -27,15 +27,18 @@ public:
     pcfg.pin_cs = 5;
     pcfg.pin_rst = 3;
     pcfg.pin_busy = -1;
-    pcfg.panel_width = 320;
-    pcfg.panel_height = 240;
+    pcfg.panel_width = 240;
+    pcfg.panel_height = 320;
     pcfg.offset_x = 0;
     pcfg.offset_y = 0;
+    pcfg.offset_rotation = 0;
+    pcfg.dummy_read_pixel = 8;
+    pcfg.dummy_read_bits = 1;
     pcfg.readable = false;
     pcfg.invert = false;
-    pcfg.rgb_order = false; 
+    pcfg.rgb_order = false;
     pcfg.dlen_16bit = false;
-    pcfg.bus_shared = false; 
+    pcfg.bus_shared = true;
     panelInst.config(pcfg);
 
     auto lcfg = lightInst.config();
@@ -49,18 +52,3 @@ public:
     setPanel(&panelInst);
   }
 };
-
-inline ExtDisplay extDisp;
-
-inline void extInit() {
-  extDisp.init();
-  extDisp.setRotation(3);
-  extDisp.setBrightness(255);
-  extDisp.fillScreen(TFT_BLACK);
-}
-
-inline void extPush(lgfx::LGFX_Sprite &sprite) {
-  static bool ready = false;
-  if (!ready) { extInit(); ready = true; }
-  sprite.pushRotateZoom(&extDisp, 160, 120, 0, 1.333f, 1.333f);
-}
