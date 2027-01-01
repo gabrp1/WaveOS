@@ -6,6 +6,7 @@
 #include "common.h"
 #include "boot_img.h"
 #include "audio.h"
+#include "extdisplay.h"
 #include <SPI.h>
 #include <esp_sleep.h>
 #include <esp_system.h>
