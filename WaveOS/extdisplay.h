@@ -54,7 +54,7 @@ inline ExtDisplay extDisp;
 
 inline void extInit() {
   extDisp.init();
-  extDisp.setRotation(2);
+  extDisp.setRotation(3);
   extDisp.setBrightness(255);
   extDisp.fillScreen(TFT_BLACK);
 }
