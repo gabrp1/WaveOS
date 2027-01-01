@@ -57,5 +57,6 @@ inline void extInit() {
 }
 
 inline void extPush(lgfx::LGFX_Sprite &sprite) {
-  sprite.pushRotateZoom(&extDisp, 160, 120, 0, 1, 1);
+  static bool ready = false;
+if (!ready) { extInit(); ready = true; }sprite.pushRotateZoom(&extDisp, 160, 120, 0, 1, 1);
 }
