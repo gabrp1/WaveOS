@@ -1,24 +1,24 @@
 #pragma once
 #include <M5GFX.h>
-#include <lgfx/v1/panel/Panel_ILI9342.hpp>
+#include <lgfx/v1/panel/Panel_ILI9341.hpp>
 
 class ExtDisplay : public lgfx::LGFX_Device {
-  lgfx::Panel_ILI9342 panelInst;
+  lgfx::Panel_ILI9341 panelInst;
   lgfx::Bus_SPI busInst;
   lgfx::Light_PWM lightInst;
 public:
   ExtDisplay() {
     auto bcfg = busInst.config();
-    bcfg.spi_host = SPI2_HOST;
+    bcfg.spi_host = SPI3_HOST;
     bcfg.spi_mode = 0;
-    bcfg.freq_write = 27000000;
+    bcfg.freq_write = 20000000;
     bcfg.freq_read = 16000000;
-    bcfg.spi_3wire = false;
+    bcfg.spi_3wire = true;
     bcfg.use_lock = true;
     bcfg.dma_channel = SPI_DMA_CH_AUTO;
     bcfg.pin_sclk = 40;
     bcfg.pin_mosi = 14;
-    bcfg.pin_miso = 39;
+    bcfg.pin_miso = -1;
     bcfg.pin_dc = 6;
     busInst.config(bcfg);
     panelInst.setBus(&busInst);
@@ -27,11 +27,14 @@ public:
     pcfg.pin_cs = 5;
     pcfg.pin_rst = 3;
     pcfg.pin_busy = -1;
-    pcfg.panel_width = 320;
-    pcfg.panel_height = 240;
+    pcfg.panel_width = 240;
+    pcfg.panel_height = 320;
+    pcfg.offset_x = 0;
+    pcfg.offset_y = 0;
     pcfg.readable = false;
     pcfg.invert = false;
     pcfg.rgb_order = false;
+    pcfg.dlen_16bit = false;
     pcfg.bus_shared = true;
     panelInst.config(pcfg);
 
@@ -51,12 +54,13 @@ inline ExtDisplay extDisp;
 
 inline void extInit() {
   extDisp.init();
-  extDisp.setRotation(0);
+  extDisp.setRotation(1);
   extDisp.setBrightness(255);
   extDisp.fillScreen(TFT_BLACK);
 }
 
 inline void extPush(lgfx::LGFX_Sprite &sprite) {
   static bool ready = false;
-if (!ready) { extInit(); ready = true; }sprite.pushRotateZoom(&extDisp, 160, 120, 0, 1, 1);
+  if (!ready) { extInit(); ready = true; }
+  sprite.pushRotateZoom(&extDisp, 160, 120, 0, 1.333f, 1.333f);
 }
