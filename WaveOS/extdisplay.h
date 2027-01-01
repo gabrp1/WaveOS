@@ -27,8 +27,8 @@ public:
     pcfg.pin_cs = 5;
     pcfg.pin_rst = 3;
     pcfg.pin_busy = -1;
-    pcfg.panel_width = 240;
-    pcfg.panel_height = 320;
+    pcfg.panel_width = 320;
+    pcfg.panel_height = 240;
     pcfg.readable = false;
     pcfg.invert = false;
     pcfg.rgb_order = false;
@@ -51,7 +51,7 @@ inline ExtDisplay extDisp;
 
 inline void extInit() {
   extDisp.init();
-  extDisp.setRotation(1);
+  extDisp.setRotation(0);
   extDisp.setBrightness(255);
   extDisp.fillScreen(TFT_BLACK);
 }
