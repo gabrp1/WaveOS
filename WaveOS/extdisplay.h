@@ -1,6 +1,6 @@
 #pragma once
 #include <M5GFX.h>
-#include <lgfx/v1/panel/Panel_ILI9341.hpp>
+
 
 class ExtDisplay : public lgfx::LGFX_Device {
   lgfx::Panel_ILI9341 panelInst;
