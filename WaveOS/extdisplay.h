@@ -33,9 +33,9 @@ public:
     pcfg.offset_y = 0;
     pcfg.readable = false;
     pcfg.invert = false;
-    pcfg.rgb_order = false;
+    pcfg.rgb_order = false; 
     pcfg.dlen_16bit = false;
-    pcfg.bus_shared = true;
+    pcfg.bus_shared = false; 
     panelInst.config(pcfg);
 
     auto lcfg = lightInst.config();
